@@ -107,12 +107,12 @@ const ry=$("[data-ref]");
 if(ry&&!azHareket){[...ry.children].forEach(li=>{const k=li.cloneNode(true);k.setAttribute("aria-hidden","true");$("img",k).alt="";ry.appendChild(k)});ry.classList.add("kayiyor")}
 
 // Planlama sihirbazı: adım adım sorar, bilgileri WhatsApp mesajı olarak açar (sunucu yok)
-const KAPASITE={"Amisos Garden":[["Masa düzeni",null,200,""],["Sandalye düzeni",null,300,""]],"Teras Kat":[["Nikah düzeni",null,300,""]],"Kapalı Salon":[["Kına salonu",null,200,""]]};
+const KAPASITE={"Amisos Garden":[["Davet düzeni",null,200,""],["Nikah düzeni",null,300,""]],"Teras Kat":[["Davet düzeni",null,200,""],["Nikah düzeni",null,300,""]],"Nişan Salonu":[["Nişan salonu",null,200,""]],"Kına Salonu":[["Kına salonu",null,200,""]]};
 // Aynı sihirbaz hem açılır pencerede hem Hakkımızda bölümünde çalışır
 const pencere=$("#pw"),gomulu=$("[data-pw-gomulu]");
 // tür kartlarına simge (iki formda da)
 if(pencere){
-  const IKON={"Düğün ve Nikah":'<circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="M12 3v2"/>',"Nişan":'<circle cx="12" cy="15" r="6"/><path d="M9.5 6L12 3l2.5 3L12 9z"/>',"Kına Gecesi":'<path d="M12 3c3 3 3 5 0 7-3-2-3-4 0-7zM9 13h6v8H9z"/>',"Sünnet":'<path d="M4 18h16M4 18L3 7l5.5 4L12 5l3.5 6L21 7l-1 11"/>',"Doğum Günü":'<path d="M4 21h16M5 21v-8h14v8M5 16c2.3 2 4.7-2 7 0s4.7-2 7 0M12 13V8M12 3.5v1.5"/>',"Kurumsal Davet":'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',"Diğer":'<path d="M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'};
+  const IKON={"Düğün ve Nikah":'<circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="M12 3v2"/>',"Nişan":'<circle cx="12" cy="15" r="6"/><path d="M9.5 6L12 3l2.5 3L12 9z"/>',"Kına Gecesi":'<path d="M12 3c3 3 3 5 0 7-3-2-3-4 0-7zM9 13h6v8H9z"/>',"Sünnet":'<path d="M4 18h16M4 18L3 7l5.5 4L12 5l3.5 6L21 7l-1 11"/>',"Mezuniyet":'<path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3.5 2.7 8.5 2.7 12 0v-5.500M22 9v6"/>',"Kurumsal Davet":'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',"Diğer":'<path d="M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'};
   $$("[name=tur]",pencere).forEach(r=>r.nextElementSibling.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IKON[r.value]+'</svg>'));
 }
 if(pencere&&gomulu){const k=$(".pw-sag",pencere).cloneNode(true);$("[data-pw-kapat]",k).remove();
@@ -314,3 +314,7 @@ document.querySelectorAll("dialog.ap").forEach(d=>{
     e.preventDefault();d.showModal();d.scrollTop=0;document.body.classList.add("kilit");
   }));
 });
+
+/* ana sayfa galerisi: her sekmenin sonunda ilgili bitiş kartı */
+document.querySelectorAll("[data-gf]").forEach(b=>b.addEventListener("click",()=>
+  document.querySelectorAll("[data-son]").forEach(k=>k.hidden=k.dataset.son!==b.dataset.gf)));
