@@ -459,3 +459,20 @@ body:has(.wa-sabit.ust-gizli) .plan-yapis{transform:translateY(110%);visibility:
 .koyu .o-gal .gk-son img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;z-index:-1;transition:opacity .25s}
 .koyu .o-gal .gk-son:hover img{opacity:.45}
 .koyu .o-gal .gk-son b,.koyu .o-gal .gk-son span{text-shadow:0 1px 8px rgba(0,0,0,.85)}
+/* hakkımızda: sayılar ve hikâye */
+.koyu .hk-sayi{border-block:1px solid var(--cizgi);background:var(--z2);padding:28px 0}
+.hk-sayi dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 12px;margin-block:0;text-align:center}
+.hk-sayi dl div{display:flex;flex-direction:column;gap:4px}
+.hk-sayi dt{color:var(--vurgu);font-size:1.6rem;font-weight:300}.hk-sayi dd{margin:0;font-size:.82rem;opacity:.7}
+.koyu .hk-metin{padding:56px 0 64px;text-align:center}
+.koyu .hk-metin .ko-kap{max-width:760px;margin-inline:auto}
+.hk-metin h2{font-size:1.5rem;font-weight:300;margin:0 0 14px}
+.koyu .hk-metin p{margin:0 auto 14px;line-height:1.75;color:var(--yazi);opacity:.75}
+.hk-metin p+h2{margin-top:44px}
+.hk-yol{list-style:none;margin:0 0 20px;padding:0;text-align:left;border-top:1px solid var(--cizgi)}
+.hk-yol li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:16px 4px;border-bottom:1px solid var(--cizgi);line-height:1.65}
+.hk-yol b{color:var(--vurgu);font-weight:400}.hk-yol span{opacity:.82}
+@media(max-width:760px){.hk-sayi dl{grid-template-columns:1fr 1fr}.koyu .hk-metin{padding:40px 0 48px}.hk-yol li{grid-template-columns:1fr;gap:4px;text-align:center}}
+body.koyu main.y section.hk-metin,body.koyu main.y section.hk-sayi{width:100%;max-width:none;margin-inline:0}body.koyu main.y section.hk-metin>.ko-kap{width:min(760px,calc(100% - 40px));margin-inline:auto;padding-inline:0}
+body.koyu main.y .hk-hikaye p{font-size:1rem;line-height:1.8;margin:0 0 14px;color:var(--yazi);opacity:.82;max-width:none}
+@media(max-width:760px){body.koyu main.y .hk-hikaye{text-align:center}}
